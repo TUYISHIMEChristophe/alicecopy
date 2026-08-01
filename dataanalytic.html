@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Analytics Course — Alice Copy | Kigali, Rwanda</title>
+<meta name="description" content="Hands-on data analytics training: Excel, dashboards and real projects. Build a career in data. Alice Copy, Kigali.">
+
+<meta name="theme-color" content="#064481">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alice Copy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   ALICE COPY — INTRO / SPLASH LOADER + PWA INSTALL PROMPT
+   Runs on every load, and again on internal navigation, before
+   the destination page is shown. No numeric percentage — an
+   indeterminate ring + bar + kinetic typing line instead.
+   ============================================================ */
+html.ac-intro-lock, html.ac-intro-lock body{ overflow:hidden !important; height:100%; }
+
+#acIntro{
+  position:fixed; inset:0; z-index:2147483000;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(760px 480px at 12% -10%, rgba(251,91,18,0.20), transparent 60%),
+    radial-gradient(760px 480px at 110% 110%, rgba(255,255,255,0.06), transparent 55%),
+    linear-gradient(160deg, #052F57 0%, #064481 55%, #042C54 100%);
+  opacity:1; visibility:visible;
+  transition:opacity .6s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s;
+}
+#acIntro.ac-intro--hide{ opacity:0; visibility:hidden; transition:opacity .5s ease, visibility 0s linear .5s; }
+#acIntro *{ box-sizing:border-box; }
+
+#acIntro .ac-intro__grid{
+  position:absolute; inset:0; opacity:.35; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:42px 42px;
+  -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+  mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+}
+
+#acIntro .ac-intro__inner{
+  position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;
+  gap:20px; padding:32px; text-align:center;
+  animation:acIntroRise .8s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes acIntroRise{ from{ opacity:0; transform:translateY(16px) scale(.98);} to{ opacity:1; transform:translateY(0) scale(1);} }
+
+#acIntro .ac-intro__mark{ position:relative; width:78px; height:78px; display:flex; align-items:center; justify-content:center; }
+#acIntro .ac-intro__ring{ position:absolute; inset:0; width:100%; height:100%; animation:acIntroSpin 1.6s linear infinite; }
+#acIntro .ac-intro__ring circle{
+  fill:none; stroke:#FB5B12; stroke-width:2.4; stroke-linecap:round;
+  stroke-dasharray:120 200; stroke-dashoffset:0;
+}
+@keyframes acIntroSpin{ to{ transform:rotate(360deg); } }
+#acIntro .ac-intro__letter{
+  font-family:'Playfair Display','Fraunces',Georgia,serif; font-weight:700; font-size:28px; color:#fff;
+}
+
+#acIntro .ac-intro__word{
+  font-family:'Playfair Display','Fraunces',Georgia,serif; font-weight:700; letter-spacing:.01em;
+  font-size:clamp(26px,4.2vw,34px); color:#fff;
+}
+#acIntro .ac-intro__word span{ color:#FF9F5C; }
+
+#acIntro .ac-intro__type{
+  font-family:'JetBrains Mono','Space Mono',monospace; font-size:13px; letter-spacing:.04em;
+  color:rgba(255,255,255,0.82); min-height:18px; display:flex; align-items:center; gap:2px;
+}
+#acIntro .ac-intro__cursor{ animation:acIntroBlink 1s step-end infinite; color:#FF9F5C; font-weight:700; }
+@keyframes acIntroBlink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+
+#acIntro .ac-intro__bar{
+  width:180px; height:3px; border-radius:99px; overflow:hidden;
+  background:rgba(255,255,255,0.14); margin-top:4px;
+}
+#acIntro .ac-intro__bar span{
+  display:block; width:40%; height:100%; border-radius:99px;
+  background:linear-gradient(90deg, #FB5B12, #FF9F5C);
+  animation:acIntroBar 1.15s ease-in-out infinite;
+}
+@keyframes acIntroBar{
+  0%{ transform:translateX(-100%); }
+  50%{ transform:translateX(80%); }
+  100%{ transform:translateX(220%); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #acIntro .ac-intro__inner{ animation:none; }
+  #acIntro .ac-intro__ring{ animation:none; }
+  #acIntro .ac-intro__cursor{ animation:none; }
+  #acIntro .ac-intro__bar span{ animation:none; transform:none; width:100%; }
+}
+
+/* ---- Install App pill (PWA) ---- */
+#acInstallBtn{
+  position:fixed; right:18px; bottom:18px; z-index:999990;
+  display:flex; align-items:center; gap:8px;
+  font-family:'Inter',-apple-system,sans-serif; font-weight:700; font-size:13.5px;
+  color:#fff; background:linear-gradient(120deg,#064481,#0B5AA6);
+  border:1px solid rgba(255,255,255,0.18); border-radius:100px;
+  padding:12px 18px 12px 14px; cursor:pointer;
+  box-shadow:0 16px 34px -14px rgba(6,68,129,0.55);
+  animation:acInstallIn .5s cubic-bezier(.16,1,.3,1) both;
+}
+#acInstallBtn:hover{ transform:translateY(-2px); box-shadow:0 20px 40px -14px rgba(6,68,129,0.65); }
+#acInstallBtn[hidden]{ display:none; }
+#acInstallBtn .ac-install-dot{ width:8px; height:8px; border-radius:50%; background:#FB5B12; flex-shrink:0; animation:acInstallPulse 1.8s ease-in-out infinite; }
+@keyframes acInstallIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+@keyframes acInstallPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(251,91,18,.55);} 70%{ box-shadow:0 0 0 8px rgba(251,91,18,0);} }
+@media (max-width:560px){ #acInstallBtn{ right:14px; bottom:14px; padding:11px 16px 11px 13px; font-size:13px; } }
+
+</style>
+</head>
+<body>
+<!-- ============================================================
+  ALICE COPY — COURSE PAGE: DATA ANALYTICS (premium template version)
+  Drop this between your existing header and footer includes.
+  Brand colors: Navy #064481 · Orange #FB5B12 (your real logo colors)
+  Fonts: Playfair Display (upright weights only, no italic) · Inter · JetBrains Mono
+  No italic text. No text-overflow/line-clamp/fixed-height clipping used anywhere.
+  Note: this is the newer, richer 16-section template (same family as your
+  Digital Marketing and Graphic Design course pages). If you already placed
+  the earlier, shorter Data Analytics page, use whichever one you prefer —
+  they cover the same course but this one matches the newer template.
+  ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Data Analytics",
+  "description": "Learn practical data analytics — Excel, SQL, Power BI, and AI tools — through real dashboards, reports, and portfolio development.",
+  "provider": { "@type": "Organization", "name": "Alice Copy", "sameAs": "https://www.alicecop.com" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Who can join this course?", "acceptedAnswer": { "@type": "Answer", "text": "Anyone — students, working professionals, business owners, or complete beginners with an interest in data." } },
+    { "@type": "Question", "name": "Do I need experience?", "acceptedAnswer": { "@type": "Answer", "text": "No prior experience is required. The Foundation Learning Path starts from spreadsheet and data-thinking basics." } },
+    { "@type": "Question", "name": "Can beginners join?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most learners start with zero data background and are guided step by step through each tool." } },
+    { "@type": "Question", "name": "Do I need a laptop?", "acceptedAnswer": { "@type": "Answer", "text": "A laptop or desktop is recommended, since Excel, SQL, and Power BI work best on a full computer." } },
+    { "@type": "Question", "name": "Is the course online?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, fully online with on-demand lessons and live mentoring sessions scheduled around your availability." } },
+    { "@type": "Question", "name": "Will I receive a certificate?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, every learning path ends with an Alice Copy Certificate of completion after finishing the required projects." } },
+    { "@type": "Question", "name": "Will I build projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each learning path includes real dashboards and reports that go directly into a portfolio." } },
+    { "@type": "Question", "name": "How do I register?", "acceptedAnswer": { "@type": "Answer", "text": "Tap Register Now on this page, or message us directly on WhatsApp to enroll." } }
+  ]
+}
+</script>
+
+<style>
+  .ac-da, .ac-da * { box-sizing: border-box; }
+  .ac-da {
+    --navy: #064481; --navy-deep: #043563; --navy-ink: #06253f;
+    --orange: #FB5B12; --orange-deep: #dd4c08;
+    --ink: #0b1420; --muted: #56697c;
+    --cream: #FBF7F1; --paper: #FFFDFA; --tint: #EAF1F8;
+    --line: rgba(6, 68, 129, 0.14);
+    background: var(--cream); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.65; overflow-x: hidden; word-wrap: break-word; overflow-wrap: break-word;
+  }
+  .ac-da .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .ac-da .hl { color: var(--orange); font-weight: 700; }
+  .ac-da .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); font-weight: 500; display: inline-flex; align-items: center; gap: 10px; }
+  .ac-da .eyebrow::before { content: ""; width: 26px; height: 1.5px; background: var(--orange); display: inline-block; }
+  .ac-da .eyebrow.center { justify-content: center; }
+  .ac-da .eyebrow.center::before { display: none; }
+  .ac-da .eyebrow.on-dark { color: #ffb385; }
+  .ac-r11 { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .ac-r11.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .ac-r11 { opacity: 1; transform: none; transition: none; } }
+  .ac-da .btn-solid, .ac-da .btn-outline { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; padding: 15px 30px; border-radius: 6px; font-size: 0.98rem; transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease; }
+  .ac-da .btn-solid { background: var(--orange); color: #fff; box-shadow: 0 10px 26px rgba(251,91,18,0.28); }
+  .ac-da .btn-solid:hover { background: var(--orange-deep); transform: translateY(-2px); }
+  .ac-da .btn-outline { background: transparent; color: var(--navy-ink); border: 1.5px solid var(--navy); }
+  .ac-da .btn-outline:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+  .ac-da .section-head { text-align: center; max-width: 66ch; margin: 0 auto 48px; }
+  .ac-da .section-head h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.85rem, 3.4vw, 2.6rem); color: var(--navy-ink); margin: 14px 0 12px; }
+  .ac-da .section-head p { color: var(--muted); font-size: 1.02rem; }
+  .ac-da section.alt { background: var(--paper); border-top: 1.5px solid var(--line); }
+  .ac-da section.tint { background: var(--tint); }
+  .ac-da section.dark { background: var(--navy-ink); color: #fff; }
+  .ac-da section.dark .section-head p { color: rgba(255,255,255,0.62); }
+  .ac-da section.dark .section-head h2 { color: #fff; }
+  .ac-da section { padding: 88px 0; }
+
+  /* ---------- HERO ---------- */
+  .ac-da-hero { position: relative; }
+  .ac-da-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(650px 320px at 92% 0%, rgba(251,91,18,0.1), transparent 70%), radial-gradient(700px 420px at 3% 15%, rgba(6,68,129,0.08), transparent 70%); pointer-events: none; }
+  .ac-da-hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .ac-da-hero h1 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2.5rem, 5.4vw, 4.1rem); line-height: 1.06; color: var(--navy-ink); margin: 16px 0 10px; }
+  .ac-da-hero .tagline { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--orange); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 18px; }
+  .ac-da-hero .lede { font-size: 1.12rem; color: var(--muted); max-width: 52ch; margin-bottom: 28px; }
+  .ac-da-hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .ac-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ac-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--tint); border: 1px solid var(--line); border-radius: 20px; padding: 7px 13px; font-size: 0.8rem; color: var(--navy-ink); font-weight: 600; }
+  .ac-badge .check { color: var(--orange); font-weight: 700; }
+  .ac-da-visual { aspect-ratio: 4/3.3; border-radius: 12px; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 65%, var(--navy-ink) 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .ac-da-visual .icon-big { font-size: 5rem; z-index: 1; }
+  .ac-da-visual .chip { position: absolute; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 9px 13px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #fff; }
+  .ac-da-visual .chip.c1 { top: 20px; left: 20px; } .ac-da-visual .chip.c2 { bottom: 20px; right: 20px; }
+
+  /* ---------- ABOUT ---------- */
+  .ac-about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .ac-about-card { background: var(--cream); border: 1.5px solid var(--line); border-radius: 10px; padding: 26px 24px; }
+  .ac-about-card h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--navy-ink); margin: 0 0 10px; }
+  .ac-about-card p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+  /* ---------- ICON CARD GRID ---------- */
+  .ac-icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ac-icon-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 26px 22px; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .ac-icon-card:hover { transform: translateY(-5px); border-color: var(--orange); }
+  .ac-icon-card .ico { font-size: 1.6rem; margin-bottom: 12px; }
+  .ac-icon-card h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.02rem; color: var(--navy-ink); margin: 0 0 8px; }
+  .ac-icon-card p { color: var(--muted); font-size: 0.88rem; margin: 0; }
+  .ac-stat-row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 900px; margin: 0 auto 44px; }
+  .ac-stat-row2 .stat { text-align: center; background: var(--tint); border: 1.5px solid var(--line); border-radius: 10px; padding: 20px 14px; }
+  .ac-stat-row2 .num { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; color: var(--navy); display: block; }
+  .ac-stat-row2 .lbl { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+  /* ---------- HOW IT HELPS ---------- */
+  .ac-helps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .ac-helps-card { background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 30px 26px; }
+  .ac-helps-card .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--orange); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 12px; }
+  .ac-helps-card h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.12rem; color: var(--navy-ink); margin: 0 0 10px; }
+  .ac-helps-card p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+  /* ---------- MODULES ACCORDION ---------- */
+  .ac-mod-list { max-width: 840px; margin: 0 auto; }
+  .ac-mod-item { border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 14px; background: var(--paper); overflow: hidden; }
+  .ac-mod-q { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .ac-mod-q .left { display: flex; align-items: center; gap: 14px; }
+  .ac-mod-q .num { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ac-mod-q h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.02rem; color: var(--navy-ink); margin: 0; }
+  .ac-mod-q .plus { color: var(--orange); font-size: 1.3rem; transition: transform 0.3s ease; flex-shrink: 0; }
+  .ac-mod-item.open .ac-mod-q .plus { transform: rotate(45deg); }
+  .ac-mod-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .ac-mod-a-inner { padding: 0 22px 22px 70px; }
+  .ac-mod-a-inner p { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
+  .ac-mod-a-inner .lbl { font-weight: 700; color: var(--navy-ink); }
+
+  /* ---------- SKILLS ---------- */
+  .ac-skill-chip-grid2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .ac-skill-chip2 { background: var(--cream); border: 1.5px solid var(--line); border-radius: 10px; padding: 20px 16px; text-align: center; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .ac-skill-chip2:hover { transform: translateY(-4px); border-color: var(--orange); }
+  .ac-skill-chip2 .ico { font-size: 1.5rem; margin-bottom: 8px; }
+  .ac-skill-chip2 .lbl { font-weight: 700; color: var(--navy-ink); font-size: 0.88rem; }
+
+  /* ---------- LEARNING PATHS ---------- */
+  .ac-path3-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+  .ac-path3-card { background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 26px 22px; display: flex; flex-direction: column; position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .ac-path3-card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(6,37,63,0.1); }
+  .ac-path3-card.rec { border-color: var(--orange); box-shadow: 0 18px 40px rgba(251,91,18,0.14); }
+  .ac-path3-card .ribbon { position: absolute; top: -13px; left: 22px; background: var(--orange); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 11px; border-radius: 20px; }
+  .ac-path3-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.14rem; color: var(--navy-ink); margin: 8px 0 8px; }
+  .ac-path3-card .desc { color: var(--muted); font-size: 0.86rem; margin-bottom: 14px; }
+  .ac-path3-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ac-path3-meta span { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; text-transform: uppercase; background: var(--tint); color: var(--navy); border-radius: 20px; padding: 5px 9px; }
+  .ac-path3-card ul { list-style: none; padding: 0; margin: 0 0 18px; flex: 1; }
+  .ac-path3-card li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; font-size: 0.82rem; color: var(--ink); border-top: 1px solid var(--line); }
+  .ac-path3-card li:first-child { border-top: none; }
+  .ac-path3-card li .check { color: var(--orange); font-weight: 700; }
+  .ac-path3-card .rec-for { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+  .ac-path3-card .btn-outline, .ac-path3-card .btn-solid { justify-content: center; width: 100%; padding: 11px 18px; font-size: 0.88rem; }
+
+  /* ---------- PROJECTS ---------- */
+  .ac-proj2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ac-proj2-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .ac-proj2-card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(6,37,63,0.1); }
+  .ac-proj2-thumb { aspect-ratio: 16/10; background: linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+  .ac-proj2-thumb .ico { font-size: 2.2rem; }
+  .ac-proj2-thumb .diff { position: absolute; top: 10px; right: 10px; background: rgba(251,91,18,0.9); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; padding: 4px 9px; border-radius: 20px; }
+  .ac-proj2-body { padding: 20px 20px 22px; }
+  .ac-proj2-body h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--navy-ink); margin: 0 0 8px; }
+  .ac-proj2-body p { color: var(--muted); font-size: 0.86rem; margin: 0 0 10px; }
+  .ac-proj2-meta { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+  .ac-proj2-meta strong { color: var(--navy-ink); }
+
+  /* ---------- TOOLS ---------- */
+  .ac-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ac-tool-card { background: var(--cream); border: 1.5px solid var(--line); border-radius: 10px; padding: 22px 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .ac-tool-card .ico { width: 42px; height: 42px; border-radius: 8px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .ac-tool-card h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.98rem; color: var(--navy-ink); margin: 0 0 6px; }
+  .ac-tool-card p { color: var(--muted); font-size: 0.84rem; margin: 0; }
+
+  /* ---------- CAREER OPPORTUNITIES ---------- */
+  .ac-career2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .ac-career2-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 22px 18px; text-align: center; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .ac-career2-item:hover { transform: translateY(-4px); border-color: rgba(251,91,18,0.5); }
+  .ac-career2-item .ico { font-size: 1.5rem; margin-bottom: 10px; }
+  .ac-career2-item .lbl { font-weight: 700; font-size: 0.86rem; }
+
+  /* ---------- COURSE INFO ---------- */
+  .ac-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ac-info-item { background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .ac-info-item .lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+  .ac-info-item .val { font-weight: 700; color: var(--navy-ink); font-size: 0.96rem; margin-top: 4px; }
+
+  /* ---------- CERTIFICATE ---------- */
+  .ac-cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .ac-cert-preview { background: var(--paper); border: 2px solid var(--orange); border-radius: 12px; padding: 36px 30px; position: relative; }
+  .ac-cert-preview::before { content: ""; position: absolute; inset: 10px; border: 1.5px solid var(--line); border-radius: 8px; pointer-events: none; }
+  .ac-cert-top { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); text-align: center; margin-bottom: 14px; }
+  .ac-cert-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; color: var(--navy-ink); text-align: center; margin-bottom: 6px; }
+  .ac-cert-sub { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 22px; }
+  .ac-cert-name { text-align: center; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.2rem; color: var(--navy); border-bottom: 1.5px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
+  .ac-cert-course { text-align: center; color: var(--ink); font-size: 0.92rem; }
+  .ac-cert-text h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.6rem; color: var(--navy-ink); margin: 0 0 16px; }
+  .ac-cert-text p { color: var(--muted); font-size: 0.98rem; margin-bottom: 14px; }
+
+  /* ---------- SUCCESS ---------- */
+  .ac-succ2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ac-succ2-card { background: var(--cream); border: 1.5px solid var(--line); border-radius: 10px; padding: 26px 22px; display: flex; flex-direction: column; }
+  .ac-succ2-card .stars { color: var(--orange); letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 12px; }
+  .ac-succ2-card blockquote { font-family: 'Playfair Display', serif; font-weight: 500; color: var(--navy-ink); font-size: 0.96rem; line-height: 1.5; margin: 0 0 18px; flex: 1; }
+  .ac-succ2-foot { display: flex; align-items: center; gap: 12px; }
+  .ac-succ2-foot .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+  .ac-succ2-foot .name { font-weight: 700; color: var(--navy-ink); font-size: 0.86rem; }
+  .ac-succ2-foot .role { color: var(--muted); font-size: 0.74rem; }
+
+  /* ---------- FAQ ---------- */
+  .ac-faq3-list { max-width: 800px; margin: 0 auto; }
+  .ac-faq3-item { border-bottom: 1.5px solid var(--line); }
+  .ac-faq3-q { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 20px 4px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.98rem; color: var(--navy-ink); gap: 16px; }
+  .ac-faq3-q .plus { color: var(--orange); font-size: 1.2rem; transition: transform 0.3s ease; flex-shrink: 0; }
+  .ac-faq3-item.open .ac-faq3-q .plus { transform: rotate(45deg); }
+  .ac-faq3-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .ac-faq3-a p { color: var(--muted); padding: 0 4px 20px; margin: 0; max-width: 68ch; }
+
+  /* ---------- RELATED COURSES ---------- */
+  .ac-related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .ac-related-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 22px 20px; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .ac-related-card:hover { transform: translateY(-5px); border-color: var(--orange); }
+  .ac-related-card .ico { font-size: 1.6rem; margin-bottom: 10px; }
+  .ac-related-card h4 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.98rem; color: var(--navy-ink); margin: 0 0 8px; }
+  .ac-related-card a.link { color: var(--orange); font-weight: 700; font-size: 0.82rem; text-decoration: none; }
+
+  /* ---------- FINAL CTA ---------- */
+  .ac-da-cta { text-align: center; background: linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 60%, var(--navy-ink) 100%); color: #fff; }
+  .ac-da-cta h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.9rem, 3.8vw, 2.8rem); margin: 16px auto 18px; max-width: 26ch; }
+  .ac-da-cta p { color: rgba(255,255,255,0.72); max-width: 58ch; margin: 0 auto 34px; }
+  .ac-da-cta-ctas { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .ac-da-cta .btn-outline { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px) {
+    .ac-da-hero-grid { grid-template-columns: 1fr; }
+    .ac-da-visual { order: -1; max-width: 460px; margin: 0 auto; }
+    .ac-about-grid, .ac-cert-grid { grid-template-columns: 1fr; gap: 24px; }
+    .ac-icon-grid, .ac-helps-grid, .ac-proj2-grid, .ac-tools-grid, .ac-succ2-grid { grid-template-columns: repeat(2, 1fr); }
+    .ac-stat-row2, .ac-skill-chip-grid2, .ac-path3-grid, .ac-career2-grid, .ac-info-grid, .ac-related-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .ac-da .wrap { padding: 0 20px; }
+    .ac-icon-grid, .ac-helps-grid, .ac-proj2-grid, .ac-tools-grid, .ac-succ2-grid, .ac-stat-row2, .ac-skill-chip-grid2, .ac-path3-grid, .ac-career2-grid, .ac-info-grid, .ac-related-grid, .ac-about-grid { grid-template-columns: 1fr; }
+    .ac-da section { padding: 56px 0; }
+    .ac-mod-a-inner { padding-left: 22px; }
+  }
+</style>
+
+<main class="ac-da">
+
+  <!-- ================= HERO ================= -->
+  <section class="ac-da-hero">
+    <div class="wrap ac-da-hero-grid">
+      <div>
+        <span class="eyebrow">Data Analytics Course</span>
+        <h1>Data Analytics</h1>
+        <div class="tagline">Turn numbers into decisions</div>
+        <p class="lede">Learn to collect, clean, and analyze data using Excel, SQL, Power BI, and AI tools — through real dashboards and reports that build your portfolio as you go.</p>
+        <div class="ac-da-hero-ctas">
+          <a class="btn-solid" href="https://wa.me/250790170625" target="_blank" rel="noopener">Register Now</a>
+          <a class="btn-outline" href="https://wa.me/250790170625" target="_blank" rel="noopener">Chat with an Instructor</a>
+        </div>
+        <div class="ac-badges ac-r11">
+          <span class="ac-badge"><span class="check">&#10003;</span> Beginner Friendly</span>
+          <span class="ac-badge"><span class="check">&#10003;</span> Practical Learning</span>
+          <span class="ac-badge"><span class="check">&#10003;</span> Real Projects</span>
+          <span class="ac-badge"><span class="check">&#10003;</span> Certificate Included</span>
+        </div>
+      </div>
+      <div class="ac-da-visual ac-r11">
+        <!-- Replace with: <img src="/images/courses/data-analytics-hero.jpg" alt="Data analytics dashboard illustration"> -->
+        <span class="icon-big">📊</span>
+        <span class="chip c1">Excel &middot; SQL &middot; Power BI</span>
+        <span class="chip c2">Real Projects Included</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">About This Course</span>
+        <h2>What data analytics actually means today</h2>
+      </div>
+      <div class="ac-about-grid ac-r11">
+        <div class="ac-about-card"><h4>What it is</h4><p>The practice of collecting, cleaning, and analyzing data to answer questions and support decisions.</p></div>
+        <div class="ac-about-card"><h4>Why it matters</h4><p>Organizations that read their own numbers well make faster, more confident decisions than ones that guess.</p></div>
+        <div class="ac-about-card"><h4>How it's used today</h4><p>Businesses expect live dashboards and clear reports, not monthly spreadsheets nobody opens.</p></div>
+        <div class="ac-about-card"><h4>Who should join</h4><p>Students building a first analytical skill, professionals sharpening their reporting, and entrepreneurs reading their own business numbers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY LEARN TODAY ================= -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Why Learn This Today</span>
+        <h2>Data skills are becoming essential</h2>
+      </div>
+      <div class="ac-stat-row2 ac-r11">
+        <div class="stat"><span class="num">Growing</span><span class="lbl">Industry demand</span></div>
+        <div class="stat"><span class="num">4</span><span class="lbl">Learning paths</span></div>
+        <div class="stat"><span class="num">6+</span><span class="lbl">Real dashboard projects</span></div>
+        <div class="stat"><span class="num">1:1</span><span class="lbl">Mentor support</span></div>
+      </div>
+      <div class="ac-icon-grid ac-r11">
+        <div class="ac-icon-card"><div class="ico">📈</div><h4>Industry Demand</h4><p>Nearly every sector now needs people who can turn raw data into a clear answer.</p></div>
+        <div class="ac-icon-card"><div class="ico">🏢</div><h4>Business Importance</h4><p>Businesses that track and understand their numbers outperform ones that operate on guesswork.</p></div>
+        <div class="ac-icon-card"><div class="ico">💼</div><h4>Career Opportunities</h4><p>Analyst, reporting, and business intelligence roles across banking, health, telecom, and more.</p></div>
+        <div class="ac-icon-card"><div class="ico">🧑‍💻</div><h4>Freelancing Opportunities</h4><p>Build dashboards and reports for multiple clients on a project basis.</p></div>
+        <div class="ac-icon-card"><div class="ico">🚀</div><h4>Entrepreneurship</h4><p>Understand your own business numbers well enough to make faster, sharper calls.</p></div>
+        <div class="ac-icon-card"><div class="ico">🤖</div><h4>Future Growth</h4><p>As AI tools speed up analysis, the ability to ask the right question matters even more.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT HELPS ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">How This Course Helps You</span>
+        <h2>Built for wherever you're starting from</h2>
+      </div>
+      <div class="ac-helps-grid ac-r11">
+        <div class="ac-helps-card"><span class="tag">Students</span><h4>Graduate with real dashboards</h4><p>Enter the job market with reports and dashboards already built, not just a course completion badge.</p></div>
+        <div class="ac-helps-card"><span class="tag">Professionals</span><h4>Make your reporting sharper</h4><p>Bring stronger data-backed reports into your current role, strengthening your case for promotion.</p></div>
+        <div class="ac-helps-card"><span class="tag">Business Owners &amp; Entrepreneurs</span><h4>Read your own numbers, well</h4><p>Understand your business's real performance well enough to make faster, more confident decisions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEARNING MODULES ================= -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Learning Modules</span>
+        <h2>A clear path from basics to real dashboards</h2>
+      </div>
+      <div class="ac-mod-list ac-r11">
+        <div class="ac-mod-item">
+          <button class="ac-mod-q" type="button"><span class="left"><span class="num">1</span><h4>Course Foundations</h4></span><span class="plus">+</span></button>
+          <div class="ac-mod-a"><div class="ac-mod-a-inner">
+            <p><span class="lbl">Topics:</span> Data thinking, spreadsheet basics, asking the right question.</p>
+            <p><span class="lbl">Objectives:</span> Understand how to approach a dataset with a clear goal.</p>
+            <p><span class="lbl">Exercise:</span> Clean and organize a sample dataset in Excel.</p>
+          </div></div>
+        </div>
+        <div class="ac-mod-item">
+          <button class="ac-mod-q" type="button"><span class="left"><span class="num">2</span><h4>Core Skills</h4></span><span class="plus">+</span></button>
+          <div class="ac-mod-a"><div class="ac-mod-a-inner">
+            <p><span class="lbl">Topics:</span> Excel formulas, SQL basics, simple reporting.</p>
+            <p><span class="lbl">Objectives:</span> Query and summarize data confidently.</p>
+            <p><span class="lbl">Exercise:</span> Write basic SQL queries against a sample database.</p>
+          </div></div>
+        </div>
+        <div class="ac-mod-item">
+          <button class="ac-mod-q" type="button"><span class="left"><span class="num">3</span><h4>Advanced Skills</h4></span><span class="plus">+</span></button>
+          <div class="ac-mod-a"><div class="ac-mod-a-inner">
+            <p><span class="lbl">Topics:</span> Power BI dashboards, data visualization, AI-assisted analysis.</p>
+            <p><span class="lbl">Objectives:</span> Turn a dataset into a clear, interactive dashboard.</p>
+            <p><span class="lbl">Exercise:</span> Build a working dashboard from a real dataset.</p>
+          </div></div>
+        </div>
+        <div class="ac-mod-item">
+          <button class="ac-mod-q" type="button"><span class="left"><span class="num">4</span><h4>Real Projects</h4></span><span class="plus">+</span></button>
+          <div class="ac-mod-a"><div class="ac-mod-a-inner">
+            <p><span class="lbl">Topics:</span> Full analysis brief, from raw data to final report.</p>
+            <p><span class="lbl">Objectives:</span> Deliver a complete analytics project end-to-end.</p>
+            <p><span class="lbl">Project:</span> A full business dashboard with a written summary.</p>
+          </div></div>
+        </div>
+        <div class="ac-mod-item">
+          <button class="ac-mod-q" type="button"><span class="left"><span class="num">5</span><h4>Portfolio Development</h4></span><span class="plus">+</span></button>
+          <div class="ac-mod-a"><div class="ac-mod-a-inner">
+            <p><span class="lbl">Topics:</span> Presenting insights, case studies, personal branding.</p>
+            <p><span class="lbl">Objectives:</span> Package your dashboards into a portfolio clients or employers can review.</p>
+            <p><span class="lbl">Deliverable:</span> A finished analytics portfolio ready to share.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Skills You Will Master</span>
+        <h2>Practical skills, not just theory</h2>
+      </div>
+      <div class="ac-skill-chip-grid2 ac-r11">
+        <div class="ac-skill-chip2"><div class="ico">📊</div><div class="lbl">Data Analysis</div></div>
+        <div class="ac-skill-chip2"><div class="ico">💼</div><div class="lbl">Business Thinking</div></div>
+        <div class="ac-skill-chip2"><div class="ico">📈</div><div class="lbl">Data Visualization</div></div>
+        <div class="ac-skill-chip2"><div class="ico">🧩</div><div class="lbl">Problem Solving</div></div>
+        <div class="ac-skill-chip2"><div class="ico">📝</div><div class="lbl">Reporting</div></div>
+        <div class="ac-skill-chip2"><div class="ico">🧠</div><div class="lbl">Critical Thinking</div></div>
+        <div class="ac-skill-chip2"><div class="ico">🗄️</div><div class="lbl">Database Management</div></div>
+        <div class="ac-skill-chip2"><div class="ico">⚖️</div><div class="lbl">Decision Making</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEARNING PATHS ================= -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Learning Paths</span>
+        <h2>Choose the path that matches your goal</h2>
+      </div>
+      <div class="ac-path3-grid ac-r11">
+        <div class="ac-path3-card">
+          <h3>Foundation</h3>
+          <p class="desc">Spreadsheets, data thinking, and your first report.</p>
+          <div class="ac-path3-meta"><span>Beginner</span><span>4 weeks</span></div>
+          <ul><li><span class="check">&#10003;</span> Excel &amp; data fundamentals</li><li><span class="check">&#10003;</span> 1 portfolio project</li><li><span class="check">&#10003;</span> Certificate included</li></ul>
+          <p class="rec-for">Recommended for: complete beginners</p>
+          <a class="btn-outline" href="https://wa.me/250790170625" target="_blank" rel="noopener">Register</a>
+        </div>
+        <div class="ac-path3-card rec">
+          <span class="ribbon">Recommended</span>
+          <h3>Professional</h3>
+          <p class="desc">SQL, Power BI dashboards, and full reporting.</p>
+          <div class="ac-path3-meta"><span>Intermediate</span><span>8 weeks</span></div>
+          <ul><li><span class="check">&#10003;</span> SQL &amp; Power BI</li><li><span class="check">&#10003;</span> 3 portfolio projects</li><li><span class="check">&#10003;</span> Mentor reviews</li><li><span class="check">&#10003;</span> Certificate included</li></ul>
+          <p class="rec-for">Recommended for: most learners</p>
+          <a class="btn-solid" href="https://wa.me/250790170625" target="_blank" rel="noopener">Register</a>
+        </div>
+        <div class="ac-path3-card">
+          <h3>Advanced</h3>
+          <p class="desc">Database structure and business-scale data.</p>
+          <div class="ac-path3-meta"><span>Advanced</span><span>6 weeks</span></div>
+          <ul><li><span class="check">&#10003;</span> Database management</li><li><span class="check">&#10003;</span> 2 portfolio projects</li><li><span class="check">&#10003;</span> Certificate included</li></ul>
+          <p class="rec-for">Recommended for: Professional path graduates</p>
+          <a class="btn-outline" href="https://wa.me/250790170625" target="_blank" rel="noopener">Register</a>
+        </div>
+        <div class="ac-path3-card">
+          <h3>Specialist</h3>
+          <p class="desc">AI-assisted analytics and advanced reporting.</p>
+          <div class="ac-path3-meta"><span>Advanced</span><span>6 weeks</span></div>
+          <ul><li><span class="check">&#10003;</span> AI tools for analytics</li><li><span class="check">&#10003;</span> Capstone project</li><li><span class="check">&#10003;</span> 1-on-1 mentoring</li></ul>
+          <p class="rec-for">Recommended for: career-focused learners</p>
+          <a class="btn-outline" href="https://wa.me/250790170625" target="_blank" rel="noopener">Register</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REAL PROJECTS ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Real Projects</span>
+        <h2>Build a portfolio, not just a certificate</h2>
+      </div>
+      <div class="ac-proj2-grid ac-r11">
+        <div class="ac-proj2-card">
+          <div class="ac-proj2-thumb"><!-- Replace with: <img src="/images/projects/sales-dashboard.jpg" alt="Sales dashboard project"> --><span class="ico">📈</span><span class="diff">Beginner</span></div>
+          <div class="ac-proj2-body"><h4>Sales Dashboard</h4><p>Track revenue, regions, and top products in one interactive view.</p><div class="ac-proj2-meta"><strong>Tools:</strong> Power BI, Excel</div><div class="ac-proj2-meta"><strong>Deliverable:</strong> Interactive dashboard</div></div>
+        </div>
+        <div class="ac-proj2-card">
+          <div class="ac-proj2-thumb"><!-- Replace with: <img src="/images/projects/hr-analytics.jpg" alt="HR analytics dashboard project"> --><span class="ico">👥</span><span class="diff">Intermediate</span></div>
+          <div class="ac-proj2-body"><h4>HR Analytics Dashboard</h4><p>Analyze headcount, turnover, and hiring trends for a company.</p><div class="ac-proj2-meta"><strong>Tools:</strong> Power BI, SQL</div><div class="ac-proj2-meta"><strong>Deliverable:</strong> HR reporting dashboard</div></div>
+        </div>
+        <div class="ac-proj2-card">
+          <div class="ac-proj2-thumb"><!-- Replace with: <img src="/images/projects/churn-analysis.jpg" alt="Customer churn analysis project"> --><span class="ico">🔄</span><span class="diff">Intermediate</span></div>
+          <div class="ac-proj2-body"><h4>Customer Churn Analysis</h4><p>Identify why customers leave and where to focus retention efforts.</p><div class="ac-proj2-meta"><strong>Tools:</strong> Excel, Power BI</div><div class="ac-proj2-meta"><strong>Deliverable:</strong> Churn analysis report</div></div>
+        </div>
+        <div class="ac-proj2-card">
+          <div class="ac-proj2-thumb"><!-- Replace with: <img src="/images/projects/financial-dashboard.jpg" alt="Financial dashboard project"> --><span class="ico">💰</span><span class="diff">Advanced</span></div>
+          <div class="ac-proj2-body"><h4>Financial Dashboard</h4><p>Revenue, expenses, and profitability tracked in a single report.</p><div class="ac-proj2-meta"><strong>Tools:</strong> Power BI, Excel</div><div class="ac-proj2-meta"><strong>Deliverable:</strong> Financial reporting dashboard</div></div>
+        </div>
+        <div class="ac-proj2-card">
+          <div class="ac-proj2-thumb"><!-- Replace with: <img src="/images/projects/inventory-dashboard.jpg" alt="Inventory dashboard project"> --><span class="ico">📦</span><span class="diff">Beginner</span></div>
+          <div class="ac-proj2-body"><h4>Inventory Dashboard</h4><p>Stock levels, reorder points, and turnover across a product line.</p><div class="ac-proj2-meta"><strong>Tools:</strong> Excel, Power BI</div><div class="ac-proj2-meta"><strong>Deliverable:</strong> Inventory tracking dashboard</div></div>
+        </div>
+        <div class="ac-proj2-card">
+          <div class="ac-proj2-thumb"><!-- Replace with: <img src="/images/projects/marketing-dashboard.jpg" alt="Marketing dashboard project"> --><span class="ico">📣</span><span class="diff">Intermediate</span></div>
+          <div class="ac-proj2-body"><h4>Marketing Dashboard</h4><p>Campaign performance and ROI tracked across every channel.</p><div class="ac-proj2-meta"><strong>Tools:</strong> Power BI, Excel</div><div class="ac-proj2-meta"><strong>Deliverable:</strong> Marketing performance dashboard</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOFTWARE & TOOLS ================= -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Software &amp; Tools</span>
+        <h2>The same tools working analysts use daily</h2>
+      </div>
+      <div class="ac-tools-grid ac-r11">
+        <div class="ac-tool-card"><div class="ico">🧮</div><div><h4>Excel</h4><p>Organize, clean, and analyze data with formulas and pivot tables.</p></div></div>
+        <div class="ac-tool-card"><div class="ico">🗄️</div><div><h4>SQL</h4><p>Query and manage data stored in real business databases.</p></div></div>
+        <div class="ac-tool-card"><div class="ico">📉</div><div><h4>Power BI</h4><p>Build interactive dashboards that turn data into decisions.</p></div></div>
+        <div class="ac-tool-card"><div class="ico">📊</div><div><h4>Google Analytics</h4><p>Track and understand website and campaign data.</p></div></div>
+        <div class="ac-tool-card"><div class="ico">🤖</div><div><h4>AI Tools</h4><p>Speed up data cleaning and get help interpreting results.</p></div></div>
+        <div class="ac-tool-card"><div class="ico">📑</div><div><h4>Google Sheets</h4><p>Collaborate on live data with teams and clients in real time.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAREER OPPORTUNITIES ================= -->
+  <section class="dark">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center on-dark">Career &amp; Business Opportunities</span>
+        <h2>Not just a job — a set of real options</h2>
+      </div>
+      <div class="ac-career2-grid ac-r11">
+        <div class="ac-career2-item"><div class="ico">💼</div><div class="lbl">Employment</div></div>
+        <div class="ac-career2-item"><div class="ico">🧑‍💻</div><div class="lbl">Freelancing</div></div>
+        <div class="ac-career2-item"><div class="ico">🗣️</div><div class="lbl">Consulting</div></div>
+        <div class="ac-career2-item"><div class="ico">📈</div><div class="lbl">Business Growth</div></div>
+        <div class="ac-career2-item"><div class="ico">🚀</div><div class="lbl">Entrepreneurship</div></div>
+        <div class="ac-career2-item"><div class="ico">🌟</div><div class="lbl">Personal Branding</div></div>
+        <div class="ac-career2-item"><div class="ico">🌍</div><div class="lbl">Remote Work</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COURSE INFORMATION ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Course Information</span>
+        <h2>Everything you need to know at a glance</h2>
+      </div>
+      <div class="ac-info-grid ac-r11">
+        <div class="ac-info-item"><div class="lbl">Level</div><div class="val">Beginner to Advanced</div></div>
+        <div class="ac-info-item"><div class="lbl">Duration</div><div class="val">4&ndash;8 weeks per path</div></div>
+        <div class="ac-info-item"><div class="lbl">Learning Format</div><div class="val">Online, on-demand + live mentoring</div></div>
+        <div class="ac-info-item"><div class="lbl">Projects Included</div><div class="val">Yes, real dashboard projects</div></div>
+        <div class="ac-info-item"><div class="lbl">Portfolio Included</div><div class="val">Yes, built as you progress</div></div>
+        <div class="ac-info-item"><div class="lbl">Certificate Included</div><div class="val">Yes, Alice Copy Certificate</div></div>
+        <div class="ac-info-item"><div class="lbl">Instructor Support</div><div class="val">1-on-1 mentoring available</div></div>
+        <div class="ac-info-item"><div class="lbl">Language</div><div class="val">English &amp; Kinyarwanda mentoring</div></div>
+        <div class="ac-info-item"><div class="lbl">Assessment</div><div class="val">Project-based, not exams</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATE ================= -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="ac-cert-grid ac-r11">
+        <div class="ac-cert-preview">
+          <div class="ac-cert-top">Certificate of Completion</div>
+          <div class="ac-cert-title">Alice Copy</div>
+          <div class="ac-cert-sub">This certifies that</div>
+          <div class="ac-cert-name">Your Name Here</div>
+          <div class="ac-cert-course">has successfully completed the<br><strong>Data Analytics</strong> course and required practical projects.</div>
+        </div>
+        <div class="ac-cert-text">
+          <span class="eyebrow">Certificate</span>
+          <h3>A certificate that means something</h3>
+          <p>Learners receive an Alice Copy Certificate after successfully completing the course and required practical projects.</p>
+          <p>Unlike a certificate for simply watching videos, this one reflects real dashboards and reports you actually built — so it carries weight in an interview, a client pitch, or a promotion conversation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STUDENT SUCCESS ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Student Success</span>
+        <h2>Learners who turned data into results</h2>
+      </div>
+      <div class="ac-succ2-grid ac-r11">
+        <div class="ac-succ2-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>I used to avoid spreadsheets completely. Now I actually enjoy finding the story inside the numbers, and I built a dashboard my manager still uses today.</blockquote>
+          <div class="ac-succ2-foot"><div class="avatar">PM</div><div><div class="name">Patrick M.</div><div class="role">Professional Path Graduate</div></div></div>
+        </div>
+        <div class="ac-succ2-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>The Foundation path made data finally make sense. By the time I reached the Specialist path, I was building projects I never thought I could.</blockquote>
+          <div class="ac-succ2-foot"><div class="avatar">SM</div><div><div class="name">Solange M.</div><div class="role">Specialist Path Graduate</div></div></div>
+        </div>
+        <div class="ac-succ2-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>I started the course to understand my own shop's sales better. I ended up building an inventory dashboard I use every single week.</blockquote>
+          <div class="ac-succ2-foot"><div class="avatar">YK</div><div><div class="name">Yves K.</div><div class="role">Foundation Path Graduate</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">FAQ</span>
+        <h2>Questions before you enroll</h2>
+      </div>
+      <div class="ac-faq3-list ac-r11">
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Who can join this course?<span class="plus">+</span></button><div class="ac-faq3-a"><p>Anyone &mdash; students, working professionals, business owners, or complete beginners with an interest in data.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Do I need experience?<span class="plus">+</span></button><div class="ac-faq3-a"><p>No prior experience is required. The Foundation Learning Path starts from spreadsheet and data-thinking basics.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Can beginners join?<span class="plus">+</span></button><div class="ac-faq3-a"><p>Yes. Most learners start with zero data background and are guided step by step through each tool.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Do I need a laptop?<span class="plus">+</span></button><div class="ac-faq3-a"><p>A laptop or desktop is recommended, since Excel, SQL, and Power BI work best on a full computer.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Is the course online?<span class="plus">+</span></button><div class="ac-faq3-a"><p>Yes, fully online with on-demand lessons and live mentoring sessions scheduled around your availability.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Will I receive a certificate?<span class="plus">+</span></button><div class="ac-faq3-a"><p>Yes, every learning path ends with an Alice Copy Certificate of completion after finishing the required projects.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">Will I build projects?<span class="plus">+</span></button><div class="ac-faq3-a"><p>Yes. Each learning path includes real dashboards and reports that go directly into a portfolio.</p></div></div>
+        <div class="ac-faq3-item"><button class="ac-faq3-q" type="button">How do I register?<span class="plus">+</span></button><div class="ac-faq3-a"><p>Tap Register Now on this page, or message us directly on WhatsApp to enroll.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RELATED COURSES ================= -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head ac-r11">
+        <span class="eyebrow center">Related Courses</span>
+        <h2>Skills that pair well with data analytics</h2>
+      </div>
+      <div class="ac-related-grid ac-r11">
+        <div class="ac-related-card"><div class="ico">📣</div><h4>Digital Marketing</h4><a class="link" href="https://www.alicecop.com/course/">Learn More &rarr;</a></div>
+        <div class="ac-related-card"><div class="ico">🎨</div><h4>Graphic Design</h4><a class="link" href="https://www.alicecop.com/course/">Learn More &rarr;</a></div>
+        <div class="ac-related-card"><div class="ico">✍️</div><h4>Copywriting</h4><a class="link" href="https://www.alicecop.com/course/">Learn More &rarr;</a></div>
+        <div class="ac-related-card"><div class="ico">📱</div><h4>Social Growth</h4><a class="link" href="https://www.alicecop.com/course/">Learn More &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="ac-da-cta">
+    <div class="wrap ac-r11">
+      <span class="eyebrow center on-dark">Start Today</span>
+      <h2>Start building skills that create opportunities</h2>
+      <p>Join Alice Copy and gain practical knowledge, build real-world projects, develop a professional portfolio, and become part of a growing learning community.</p>
+      <div class="ac-da-cta-ctas">
+        <a class="btn-solid" href="https://wa.me/250790170625" target="_blank" rel="noopener">Register Now</a>
+        <a class="btn-outline" href="https://wa.me/250790170625" target="_blank" rel="noopener">Chat with an Instructor</a>
+        <a class="btn-outline" href="https://wa.me/250790170625" target="_blank" rel="noopener">Join the Community</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.ac-da .ac-r11');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    function setupAccordion(itemSelector, qSelector, aSelector) {
+      var items = document.querySelectorAll(itemSelector);
+      items.forEach(function (item) {
+        var q = item.querySelector(qSelector);
+        var a = item.querySelector(aSelector);
+        q.addEventListener('click', function () {
+          var isOpen = item.classList.contains('open');
+          items.forEach(function (other) {
+            other.classList.remove('open');
+            other.querySelector(aSelector).style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            a.style.maxHeight = a.scrollHeight + 'px';
+          }
+        });
+      });
+    }
+    setupAccordion('.ac-da .ac-mod-item', '.ac-mod-q', '.ac-mod-a');
+    setupAccordion('.ac-da .ac-faq3-item', '.ac-faq3-q', '.ac-faq3-a');
+  })();
+</script>
+<!-- ============================================================
+     ALICE COPY — INTRO / SPLASH LOADER (auto-runs on every load
+     and again before any internal navigation). No numeric percent.
+     ============================================================ -->
+<div id="acIntro" data-phrases="Loading Data Analytics|Crunching the setup|Preparing your dashboard|Almost ready">
+  <div class="ac-intro__grid"></div>
+  <div class="ac-intro__inner">
+    <div class="ac-intro__mark">
+      <svg class="ac-intro__ring" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="27"></circle>
+      </svg>
+      <span class="ac-intro__letter">A</span>
+    </div>
+    <div class="ac-intro__word">Alice<span>Copy</span></div>
+    <div class="ac-intro__type"><span id="acIntroType"></span><span class="ac-intro__cursor">|</span></div>
+    <div class="ac-intro__bar"><span></span></div>
+  </div>
+</div>
+<button id="acInstallBtn" type="button" hidden><span class="ac-install-dot"></span>Install App</button>
+
+
+<script>
+(function(){
+  "use strict";
+  var intro = document.getElementById('acIntro');
+  if(!intro) return;
+  var typeEl = document.getElementById('acIntroType');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phrases = (intro.getAttribute('data-phrases') || 'Loading Alice Copy|Almost ready').split('|');
+  document.documentElement.classList.add('ac-intro-lock');
+
+  /* ---- typing animation (no percentage, just kinetic text) ---- */
+  var pIndex = 0, cIndex = 0, deleting = false, typingTimer = null;
+  function typeTick(){
+    if(reduceMotion){ typeEl.textContent = phrases[0]; return; }
+    var current = phrases[pIndex % phrases.length];
+    if(!deleting){
+      cIndex++;
+      typeEl.textContent = current.slice(0, cIndex);
+      if(cIndex >= current.length){ deleting = true; typingTimer = setTimeout(typeTick, 950); return; }
+    } else {
+      cIndex--;
+      typeEl.textContent = current.slice(0, cIndex);
+      if(cIndex <= 0){ deleting = false; pIndex++; }
+    }
+    typingTimer = setTimeout(typeTick, deleting ? 26 : 52);
+  }
+  typeTick();
+
+  /* ---- hide intro once the page is actually ready ---- */
+  function hideIntro(){
+    if(typingTimer) clearTimeout(typingTimer);
+    intro.classList.add('ac-intro--hide');
+    document.documentElement.classList.remove('ac-intro-lock');
+    setTimeout(function(){ intro.style.display = 'none'; }, 550);
+  }
+  var minWait = new Promise(function(res){ setTimeout(res, reduceMotion ? 350 : 1400); });
+  var pageReady = new Promise(function(res){
+    if(document.readyState === 'complete'){ res(); }
+    else { window.addEventListener('load', res, { once:true }); }
+  });
+  Promise.all([minWait, pageReady]).then(hideIntro);
+
+  /* ---- show the intro again before any internal navigation ---- */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href');
+    if(!href || href.charAt(0) === '#') return;
+    if(/^(mailto:|tel:|javascript:)/i.test(href)) return;
+    if(a.target === '_blank' || a.hasAttribute('download')) return;
+    var url;
+    try{ url = new URL(href, window.location.href); } catch(err){ return; }
+    if(url.origin !== window.location.origin) return;
+    e.preventDefault();
+    intro.style.display = 'flex';
+    intro.classList.remove('ac-intro--hide');
+    document.documentElement.classList.add('ac-intro-lock');
+    cIndex = 0; deleting = false; pIndex = 0;
+    typeTick();
+    setTimeout(function(){ window.location.href = url.href; }, 620);
+  });
+
+  /* ---- restore instantly if the page is served from bfcache ---- */
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted){
+      if(typingTimer) clearTimeout(typingTimer);
+      intro.style.display = 'none';
+      document.documentElement.classList.remove('ac-intro-lock');
+    }
+  });
+})();
+
+/* ============================================================
+   PWA — service worker registration + install prompt
+   ============================================================ */
+(function(){
+  "use strict";
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/sw.js').catch(function(){ /* no-op */ });
+    });
+  }
+  var deferredPrompt = null;
+  var installBtn = document.getElementById('acInstallBtn');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if(installBtn) installBtn.hidden = false;
+  });
+  if(installBtn){
+    installBtn.addEventListener('click', function(){
+      installBtn.hidden = true;
+      if(!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function(){ deferredPrompt = null; });
+    });
+  }
+  window.addEventListener('appinstalled', function(){
+    if(installBtn) installBtn.hidden = true;
+    deferredPrompt = null;
+  });
+})();
+</script>
+
+</body>
+</html>

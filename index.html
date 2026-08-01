@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alice Copy — Learn Digital Skills That Pay | Kigali, Rwanda</title>
+<meta name="description" content="Practical digital marketing, data analytics, graphic design and copywriting training in Kigali, Rwanda. Learn skills that get you paid.">
+
+<meta name="theme-color" content="#064481">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alice Copy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   ALICE COPY — INTRO / SPLASH LOADER + PWA INSTALL PROMPT
+   Runs on every load, and again on internal navigation, before
+   the destination page is shown. No numeric percentage — an
+   indeterminate ring + bar + kinetic typing line instead.
+   ============================================================ */
+html.ac-intro-lock, html.ac-intro-lock body{ overflow:hidden !important; height:100%; }
+
+#acIntro{
+  position:fixed; inset:0; z-index:2147483000;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(760px 480px at 12% -10%, rgba(251,91,18,0.20), transparent 60%),
+    radial-gradient(760px 480px at 110% 110%, rgba(255,255,255,0.06), transparent 55%),
+    linear-gradient(160deg, #052F57 0%, #064481 55%, #042C54 100%);
+  opacity:1; visibility:visible;
+  transition:opacity .6s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s;
+}
+#acIntro.ac-intro--hide{ opacity:0; visibility:hidden; transition:opacity .5s ease, visibility 0s linear .5s; }
+#acIntro *{ box-sizing:border-box; }
+
+#acIntro .ac-intro__grid{
+  position:absolute; inset:0; opacity:.35; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:42px 42px;
+  -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+  mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+}
+
+#acIntro .ac-intro__inner{
+  position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;
+  gap:20px; padding:32px; text-align:center;
+  animation:acIntroRise .8s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes acIntroRise{ from{ opacity:0; transform:translateY(16px) scale(.98);} to{ opacity:1; transform:translateY(0) scale(1);} }
+
+#acIntro .ac-intro__mark{ position:relative; width:78px; height:78px; display:flex; align-items:center; justify-content:center; }
+#acIntro .ac-intro__ring{ position:absolute; inset:0; width:100%; height:100%; animation:acIntroSpin 1.6s linear infinite; }
+#acIntro .ac-intro__ring circle{
+  fill:none; stroke:#FB5B12; stroke-width:2.4; stroke-linecap:round;
+  stroke-dasharray:120 200; stroke-dashoffset:0;
+}
+@keyframes acIntroSpin{ to{ transform:rotate(360deg); } }
+#acIntro .ac-intro__letter{
+  font-family:'Playfair Display','Fraunces',Georgia,serif; font-weight:700; font-size:28px; color:#fff;
+}
+
+#acIntro .ac-intro__word{
+  font-family:'Playfair Display','Fraunces',Georgia,serif; font-weight:700; letter-spacing:.01em;
+  font-size:clamp(26px,4.2vw,34px); color:#fff;
+}
+#acIntro .ac-intro__word span{ color:#FF9F5C; }
+
+#acIntro .ac-intro__type{
+  font-family:'JetBrains Mono','Space Mono',monospace; font-size:13px; letter-spacing:.04em;
+  color:rgba(255,255,255,0.82); min-height:18px; display:flex; align-items:center; gap:2px;
+}
+#acIntro .ac-intro__cursor{ animation:acIntroBlink 1s step-end infinite; color:#FF9F5C; font-weight:700; }
+@keyframes acIntroBlink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+
+#acIntro .ac-intro__bar{
+  width:180px; height:3px; border-radius:99px; overflow:hidden;
+  background:rgba(255,255,255,0.14); margin-top:4px;
+}
+#acIntro .ac-intro__bar span{
+  display:block; width:40%; height:100%; border-radius:99px;
+  background:linear-gradient(90deg, #FB5B12, #FF9F5C);
+  animation:acIntroBar 1.15s ease-in-out infinite;
+}
+@keyframes acIntroBar{
+  0%{ transform:translateX(-100%); }
+  50%{ transform:translateX(80%); }
+  100%{ transform:translateX(220%); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #acIntro .ac-intro__inner{ animation:none; }
+  #acIntro .ac-intro__ring{ animation:none; }
+  #acIntro .ac-intro__cursor{ animation:none; }
+  #acIntro .ac-intro__bar span{ animation:none; transform:none; width:100%; }
+}
+
+/* ---- Install App pill (PWA) ---- */
+#acInstallBtn{
+  position:fixed; right:18px; bottom:18px; z-index:999990;
+  display:flex; align-items:center; gap:8px;
+  font-family:'Inter',-apple-system,sans-serif; font-weight:700; font-size:13.5px;
+  color:#fff; background:linear-gradient(120deg,#064481,#0B5AA6);
+  border:1px solid rgba(255,255,255,0.18); border-radius:100px;
+  padding:12px 18px 12px 14px; cursor:pointer;
+  box-shadow:0 16px 34px -14px rgba(6,68,129,0.55);
+  animation:acInstallIn .5s cubic-bezier(.16,1,.3,1) both;
+}
+#acInstallBtn:hover{ transform:translateY(-2px); box-shadow:0 20px 40px -14px rgba(6,68,129,0.65); }
+#acInstallBtn[hidden]{ display:none; }
+#acInstallBtn .ac-install-dot{ width:8px; height:8px; border-radius:50%; background:#FB5B12; flex-shrink:0; animation:acInstallPulse 1.8s ease-in-out infinite; }
+@keyframes acInstallIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+@keyframes acInstallPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(251,91,18,.55);} 70%{ box-shadow:0 0 0 8px rgba(251,91,18,0);} }
+@media (max-width:560px){ #acInstallBtn{ right:14px; bottom:14px; padding:11px 16px 11px 13px; font-size:13px; } }
+
+</style>
+</head>
+<body>
+<!-- ============================================================
+  ALICE COPY — HOME PAGE v3 (content-only fragment, WAF-SAFE)
+  Drop this between your existing header and footer includes.
+  Brand colors: Navy #074682 / #052F57 · Orange #F45A12 (your logo, unchanged)
+  Fonts: Fraunces (display serif) · Inter (body) · Space Mono (labels)
+
+  ⚠ NO <script> TAGS — safe to save through your host's security plugin.
+  FAQ uses native <details>/<summary>, all motion is pure CSS.
+
+  ⚠ SEO NOTE: since this is a content fragment (no <head> — you already
+  have one), true meta tags/title can't live here. Instead, the actual
+  visible copy below is written with the search terms people use to find
+  a service like yours ("digital skills training Kigali", "learn digital
+  marketing online Rwanda", "freelance skills course", "monetize your
+  skills") worked naturally into headings and body text, plus descriptive
+  alt-style labeling on icons — that's what Google actually reads and
+  ranks on a page like this.
+
+  ⚠ WHAT WAS TRIMMED: the old homepage repeated trust/certificate
+  messaging across four separate sections. This version says each thing
+  once, well, and cuts the rest — a shorter page that still covers
+  hero, proof, offer, process, social proof, and a close converts
+  better than a long page saying the same thing five times.
+
+  ⚠ ANNOUNCEMENT BANNER: near the top there's a promo/announcement
+  section for whatever you're currently running (new cohort, new
+  course, limited offer). Edit the text and the button link (currently
+  pointing at /course/) to whatever you want to promote right now.
+  ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  .ac-h3, .ac-h3 *{ box-sizing:border-box; }
+  .ac-h3{
+    --navy-900:#052F57; --navy-700:#074682; --navy-500:#1667AE;
+    --orange-600:#F45A12; --orange-500:#FF7A2E; --orange-400:#FF9F5C;
+    --paper:#F6F7FA; --paper-2:#EDF1F6; --ink:#10253F; --ink-soft:#4B5D74; --line:#DFE4EC; --white:#FFFFFF;
+    --radius-lg:28px; --radius-md:18px; --radius-sm:10px;
+    --shadow-soft: 0 20px 50px -25px rgba(5,47,87,0.35);
+    background:var(--paper); color:var(--ink); font-family:'Inter', -apple-system, sans-serif;
+    line-height:1.62; overflow-x:hidden;
+  }
+  .ac-h3 img{ max-width:100%; display:block; }
+  .ac-h3 a{ color:inherit; text-decoration:none; }
+  .ac-h3 ul{ list-style:none; margin:0; padding:0; }
+  .ac-h3 .wrap{ max-width:1200px; margin:0 auto; padding:0 28px; }
+
+  .ac-h3 .eyebrow{
+    font-family:'Space Mono', monospace; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--orange-600); display:inline-flex; align-items:center; gap:10px; margin:0 0 14px; font-weight:700;
+  }
+  .ac-h3 .eyebrow::before{ content:""; width:22px; height:2px; background:var(--orange-600); display:inline-block; }
+  .ac-h3 h1,.ac-h3 h2,.ac-h3 h3{ font-family:'Fraunces', serif; color:var(--navy-900); line-height:1.14; margin:0; font-weight:700; }
+  .ac-h3 h2{ font-size:clamp(26px,3.6vw,40px); letter-spacing:-0.01em; }
+  .ac-h3 h3{ font-size:18px; }
+  .ac-h3 p{ margin:0; color:var(--ink-soft); }
+
+  .ac-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:14.5px; padding:15px 28px; border-radius:100px; border:2px solid transparent; cursor:pointer; white-space:nowrap; transition:transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .ac-btn-primary{ background:var(--orange-600); color:#fff; box-shadow:0 14px 30px -12px rgba(244,90,18,0.65); }
+  .ac-btn-primary:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(244,90,18,0.75); }
+  .ac-btn-ghost{ background:transparent; border-color:var(--navy-900); color:var(--navy-900); }
+  .ac-btn-ghost:hover{ background:var(--navy-900); color:#fff; }
+  .ac-btn-ghost.on-dark{ border-color:rgba(255,255,255,0.55); color:#fff; }
+  .ac-btn-ghost.on-dark:hover{ background:#fff; color:var(--navy-900); }
+  .ac-btn-sm{ padding:11px 20px; font-size:13px; }
+
+  @keyframes acFadeUp{ from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  .ac-reveal{ animation:acFadeUp 0.7s ease both; }
+  .ac-reveal.d1{ animation-delay:.06s; } .ac-reveal.d2{ animation-delay:.12s; }
+  .ac-reveal.d3{ animation-delay:.18s; } .ac-reveal.d4{ animation-delay:.24s; } .ac-reveal.d5{ animation-delay:.3s; }
+  @media (prefers-reduced-motion: reduce){ .ac-reveal{ animation:none; opacity:1; transform:none; } }
+
+  .ac-section{ padding:88px 0; }
+  .ac-section-head{ max-width:660px; margin:0 0 44px; }
+  .ac-section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+
+  /* ================= HERO ================= */
+  .ac-hero{ position:relative; padding:64px 0 20px; overflow:hidden; }
+  .ac-hero::before{ content:""; position:absolute; top:-210px; right:-200px; width:560px; height:560px; z-index:0; background:radial-gradient(circle, rgba(244,90,18,0.13), transparent 70%); }
+  .ac-hero::after{ content:""; position:absolute; bottom:-220px; left:-200px; width:480px; height:480px; z-index:0; background:radial-gradient(circle, rgba(7,70,130,0.11), transparent 70%); }
+  .ac-hero .wrap{ position:relative; z-index:1; }
+  .ac-slogan-badge{ display:inline-flex; align-items:center; gap:10px; background:var(--navy-900); color:#fff; font-family:'Space Mono', monospace; font-size:13px; font-weight:700; padding:10px 20px 10px 14px; border-radius:100px; margin-bottom:24px; }
+  .ac-slogan-badge .dot{ width:8px; height:8px; border-radius:50%; background:var(--orange-500); flex-shrink:0; }
+
+  .ac-hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:52px; align-items:center; padding-bottom:50px; }
+  .ac-hero h1{ font-size:clamp(36px,5.2vw,60px); margin-bottom:20px; }
+  .ac-hero h1 .accent{ background:linear-gradient(100deg, var(--orange-600), var(--orange-500)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ac-hero p.lead{ font-size:17px; max-width:500px; margin-bottom:32px; }
+  .ac-hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:40px; }
+  .ac-stat-strip{ display:flex; gap:32px; flex-wrap:wrap; }
+  .ac-stat-strip .stat b{ display:block; font-family:'Space Mono', monospace; font-size:24px; color:var(--navy-900); font-weight:700; }
+  .ac-stat-strip .stat span{ font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em; }
+
+  .ac-hero-art{ position:relative; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+  .ac-hero-art svg{ width:100%; height:100%; }
+  .ac-chip{ position:absolute; background:#fff; border:1px solid var(--line); border-radius:100px; padding:9px 16px; font-size:12.5px; font-weight:700; color:var(--navy-900); box-shadow:var(--shadow-soft); font-family:'Space Mono', monospace; animation:acFloat 6s ease-in-out infinite; }
+  .ac-chip.c1{ top:4%; left:-6%; animation-delay:0s; }
+  .ac-chip.c2{ top:40%; right:-8%; animation-delay:1.3s; }
+  .ac-chip.c3{ bottom:2%; left:2%; animation-delay:2.6s; }
+  @keyframes acFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+  @media (prefers-reduced-motion: reduce){ .ac-chip{ animation:none; } }
+
+  /* ================= ANNOUNCEMENT / PROMO BANNER ================= */
+  .ac-promo{ padding:0 0 90px; }
+  .ac-promo .inner{
+    background:linear-gradient(115deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--orange-600) 145%);
+    border-radius:var(--radius-lg); padding:34px 40px; display:flex; align-items:center; justify-content:space-between;
+    gap:24px; flex-wrap:wrap; position:relative; overflow:hidden;
+  }
+  .ac-promo .inner::before{ content:""; position:absolute; inset:0; background:radial-gradient(420px 200px at 90% 0%, rgba(255,255,255,0.14), transparent 70%); }
+  .ac-promo-text{ position:relative; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .ac-promo-tag{ background:rgba(255,255,255,0.18); color:#fff; font-family:'Space Mono', monospace; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:7px 14px; border-radius:100px; flex-shrink:0; }
+  .ac-promo-text p{ color:#fff; font-size:15.5px; font-weight:600; margin:0; }
+  .ac-promo-text p span{ font-weight:400; color:rgba(255,255,255,0.82); }
+  .ac-promo .ac-btn{ position:relative; flex-shrink:0; }
+
+  /* ================= TRUST BAR ================= */
+  .ac-trust-bar{ background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:36px 0; }
+  .ac-trust-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+  .ac-trust-item{ display:flex; align-items:center; gap:14px; padding:0 24px; border-right:1px solid var(--line); }
+  .ac-trust-item:last-child{ border-right:none; }
+  .ac-trust-item .ic{ width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg, var(--navy-700), var(--navy-500)); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ac-trust-item .ic svg{ width:20px; height:20px; stroke:#fff; }
+  .ac-trust-item .num{ font-family:'Fraunces', serif; font-size:1.6rem; font-weight:700; color:var(--navy-900); display:block; line-height:1; }
+  .ac-trust-item .lbl{ font-size:12px; color:var(--ink-soft); margin-top:3px; }
+
+  /* ================= FEATURES / WHY ================= */
+  .ac-feat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .ac-feat-card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md); padding:28px 24px; position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease; }
+  .ac-feat-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-soft); }
+  .ac-feat-card::after{ content:""; position:absolute; top:-36px; right:-36px; width:100px; height:100px; border-radius:50%; background:radial-gradient(circle, rgba(244,90,18,0.10), transparent 70%); }
+  .ac-feat-icon{ width:50px; height:50px; border-radius:15px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; position:relative; z-index:1; background:linear-gradient(135deg, var(--navy-700), var(--navy-500)); }
+  .ac-feat-icon svg{ width:24px; height:24px; stroke:#fff; }
+  .ac-feat-card h3{ font-size:16.5px; margin-bottom:8px; position:relative; z-index:1; }
+  .ac-feat-card p{ font-size:13.5px; position:relative; z-index:1; }
+
+  /* ================= COURSES PREVIEW / TRENDING ================= */
+  .ac-course-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .ac-course-card{ position:relative; }
+  .ac-trend-badge{
+    position:absolute; top:16px; right:16px; z-index:2;
+    background:linear-gradient(135deg, var(--orange-600), var(--orange-500)); color:#fff;
+    font-family:'Space Mono', monospace; font-size:10.5px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.04em; padding:5px 11px; border-radius:100px; display:inline-flex; align-items:center; gap:4px;
+  }
+  .ac-course-meta-row{ display:flex; gap:12px; margin-top:2px; margin-bottom:14px; position:relative; z-index:1; }
+  .ac-course-meta-row span{ font-size:11px; font-family:'Space Mono', monospace; color:var(--ink-soft); }
+
+  /* ================= CHOOSE HOW TO LEARN (PACKAGES) ================= */
+  .ac-pricing-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:stretch; }
+  .ac-price-card{ background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-md); padding:32px 28px; display:flex; flex-direction:column; transition:transform .2s ease, box-shadow .2s ease; }
+  .ac-price-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-soft); }
+  .ac-price-card.popular{ background:linear-gradient(155deg, var(--navy-900), var(--navy-700)); border-color:var(--navy-900); position:relative; transform:translateY(-14px); box-shadow:0 30px 60px -20px rgba(5,47,87,0.5); }
+  .ac-price-card.popular:hover{ transform:translateY(-20px); }
+  .ac-price-card.popular h3, .ac-price-card.popular p{ color:#fff; }
+  .ac-price-card.popular p{ color:rgba(255,255,255,0.7); }
+  .ac-price-badge{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--orange-600); color:#fff; font-family:'Space Mono', monospace; font-size:11px; font-weight:700; padding:6px 14px; border-radius:100px; letter-spacing:.06em; }
+  .ac-price-card ul{ margin:20px 0 26px; display:flex; flex-direction:column; gap:11px; flex-grow:1; }
+  .ac-price-card li{ display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; }
+  .ac-price-card.popular li{ color:rgba(255,255,255,0.9); }
+  .ac-price-card li svg{ width:15px; height:15px; flex-shrink:0; stroke:var(--orange-600); }
+  .ac-price-card.popular li svg{ stroke:var(--orange-400); }
+  .ac-btn-full{ width:100%; }
+
+  /* ================= IMPROVE SKILLS WITH PROJECTS ================= */
+  .ac-proj-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .ac-proj-card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md); padding:22px 20px; transition:transform .2s ease, box-shadow .2s ease; }
+  .ac-proj-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-soft); }
+  .ac-proj-icon{ width:42px; height:42px; border-radius:12px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .ac-proj-icon svg{ width:20px; height:20px; stroke:var(--orange-600); }
+  .ac-proj-card h3{ font-size:14.5px; margin-bottom:6px; }
+  .ac-proj-card p{ font-size:12.5px; }
+
+  /* ================= FOR BUSINESSES ================= */
+  .ac-biz{ background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .ac-biz-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:52px; align-items:center; }
+  .ac-biz-text h2{ margin-bottom:16px; }
+  .ac-biz-text p{ font-size:15.5px; margin-bottom:26px; max-width:480px; }
+  .ac-biz-list{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:30px; }
+  .ac-biz-list li{ display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:var(--navy-900); background:var(--paper); border-radius:12px; padding:12px 14px; }
+  .ac-biz-list svg{ width:17px; height:17px; stroke:var(--orange-600); flex-shrink:0; }
+  .ac-biz-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .ac-biz-art{ position:relative; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+  .ac-biz-art svg{ width:100%; height:100%; }
+
+  .ac-course-card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md); padding:26px; transition:transform .2s ease, box-shadow .2s ease; position:relative; overflow:hidden; }
+  .ac-course-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-soft); }
+  .ac-course-card::before{ content:""; position:absolute; top:0; right:0; width:110px; height:110px; background:radial-gradient(circle at top right, rgba(244,90,18,0.10), transparent 70%); }
+  .ac-course-card .icon{ width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, var(--navy-700), var(--navy-500)); display:flex; align-items:center; justify-content:center; margin-bottom:18px; position:relative; z-index:1; }
+  .ac-course-card .icon svg{ width:23px; height:23px; stroke:#fff; }
+  .ac-course-card h3{ font-size:16.5px; margin-bottom:8px; position:relative; z-index:1; }
+  .ac-course-card p{ font-size:13.5px; margin-bottom:16px; position:relative; z-index:1; }
+  .ac-course-card .link{ font-size:13px; font-weight:700; color:var(--orange-600); display:inline-flex; align-items:center; gap:6px; position:relative; z-index:1; }
+
+  /* ================= PROCESS ================= */
+  .ac-process{ background:var(--navy-900); color:#fff; position:relative; overflow:hidden; }
+  .ac-process::before{ content:""; position:absolute; top:-160px; right:-140px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(244,90,18,0.18), transparent 70%); }
+  .ac-process .eyebrow{ color:var(--orange-400); }
+  .ac-process .ac-section-head h2{ color:#fff; }
+  .ac-process .ac-section-head p{ color:rgba(255,255,255,0.7); }
+  .ac-process-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative; }
+  .ac-process-grid::before{ content:""; position:absolute; top:34px; left:16.6%; right:16.6%; height:2px; background:repeating-linear-gradient(90deg, rgba(255,138,76,0.55) 0 10px, transparent 10px 20px); }
+  .ac-process-step{ position:relative; padding:0 28px; text-align:left; }
+  .ac-process-step .num{ width:68px; height:68px; border-radius:50%; background:linear-gradient(135deg, var(--orange-600), var(--orange-500)); display:flex; align-items:center; justify-content:center; font-family:'Space Mono', monospace; font-weight:700; font-size:22px; color:#fff; margin-bottom:24px; position:relative; z-index:2; box-shadow:0 0 0 8px var(--navy-900); }
+  .ac-process-step h3{ color:#fff; margin-bottom:10px; }
+  .ac-process-step p{ color:rgba(255,255,255,0.68); }
+
+  /* ================= TESTIMONIALS ================= */
+  .ac-testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .ac-testi-card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md); padding:28px; }
+  .ac-testi-card .qmark{ font-family:'Fraunces', serif; font-size:2.4rem; color:var(--orange-500); line-height:0.4; margin-bottom:10px; display:block; }
+  .ac-testi-card p.quote{ color:var(--ink); font-size:14.5px; margin-bottom:20px; line-height:1.65; }
+  .ac-testi-person{ display:flex; align-items:center; gap:12px; }
+  .ac-avatar{ width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family:'Space Mono', monospace; font-size:14px; flex-shrink:0; }
+  .ac-testi-person b{ display:block; font-size:13.5px; color:var(--navy-900); }
+  .ac-testi-person span{ font-size:12px; color:var(--ink-soft); }
+
+  /* ================= FAQ ================= */
+  .ac-faq-list{ max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .ac-faq-item{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; }
+  .ac-faq-item summary{ list-style:none; cursor:pointer; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; font-weight:700; font-size:15px; color:var(--navy-900); }
+  .ac-faq-item summary::-webkit-details-marker{ display:none; }
+  .ac-faq-item summary .chevron{ width:18px; height:18px; stroke:var(--orange-600); transition:transform .2s ease; flex-shrink:0; }
+  .ac-faq-item[open] summary .chevron{ transform:rotate(180deg); }
+  .ac-faq-a{ padding:0 24px 22px; }
+  .ac-faq-a p{ font-size:14px; }
+
+  /* ================= FINAL CTA ================= */
+  .ac-final-cta{ padding:0 0 96px; }
+  .ac-final-cta .inner{ background:linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%); border-radius:var(--radius-lg); padding:78px 60px; text-align:center; position:relative; overflow:hidden; }
+  .ac-final-cta .inner::before{ content:""; position:absolute; top:-160px; left:-120px; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(244,90,18,0.26), transparent 70%); }
+  .ac-final-slogan{ display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.1); color:var(--orange-400); font-family:'Space Mono', monospace; font-size:13.5px; font-weight:700; padding:10px 22px; border-radius:100px; margin-bottom:22px; position:relative; }
+  .ac-final-cta h2{ color:#fff; margin-bottom:16px; position:relative; }
+  .ac-final-cta p{ color:rgba(255,255,255,0.72); max-width:540px; margin:0 auto 32px; position:relative; }
+  .ac-final-cta .ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:980px){
+    .ac-hero-grid{ grid-template-columns:1fr; gap:36px; }
+    .ac-hero-art{ max-width:400px; margin:0 auto; order:-1; }
+    .ac-feat-grid, .ac-course-grid, .ac-testi-grid, .ac-pricing-grid{ grid-template-columns:repeat(2,1fr); }
+    .ac-proj-grid{ grid-template-columns:repeat(2,1fr); }
+    .ac-biz-grid{ grid-template-columns:1fr; gap:36px; }
+    .ac-biz-art{ max-width:340px; margin:0 auto; order:-1; }
+    .ac-process-grid{ grid-template-columns:1fr; gap:36px; }
+    .ac-process-grid::before{ display:none; }
+    .ac-trust-grid{ grid-template-columns:repeat(2,1fr); gap:18px 0; }
+    .ac-trust-item{ border-right:none; }
+    .ac-promo .inner{ flex-direction:column; align-items:flex-start; text-align:left; }
+    .ac-price-card.popular{ transform:none; }
+    .ac-price-card.popular:hover{ transform:translateY(-6px); }
+  }
+  @media (max-width:640px){
+    .ac-section{ padding:60px 0; }
+    .ac-feat-grid, .ac-course-grid, .ac-testi-grid, .ac-pricing-grid, .ac-proj-grid{ grid-template-columns:1fr; }
+    .ac-biz-list{ grid-template-columns:1fr; }
+    .ac-stat-strip{ gap:22px; }
+    .ac-final-cta .inner{ padding:52px 26px; }
+    .ac-promo .inner{ padding:28px 24px; }
+  }
+</style>
+
+<main class="ac-h3">
+
+  <!-- ================= HERO ================= -->
+  <section class="ac-hero" id="hero">
+    <div class="wrap">
+      <div class="ac-hero-grid">
+        <div class="ac-reveal">
+          <span class="ac-slogan-badge"><span class="dot"></span> #MonetizeYourSkills</span>
+          <h1>Digital skills training in Kigali that turns into <span class="accent">real income.</span></h1>
+          <p class="lead">Learn practical digital skills online or in Kigali, Rwanda — web development, graphic design, digital marketing, data analytics and more — with real projects, mentor support, and a certificate you can actually use.</p>
+          <div class="ac-hero-ctas">
+            <a href="https://www.alicecop.com/course/" class="ac-btn ac-btn-primary">Explore Courses</a>
+            <a href="https://wa.me/250790170625" class="ac-btn ac-btn-ghost">Talk To Us — It's Free</a>
+          </div>
+          <div class="ac-stat-strip">
+            <div class="stat"><b>100+</b><span>Students Trained</span></div>
+            <div class="stat"><b>120+</b><span>Projects Built</span></div>
+            <div class="stat"><b>95%</b><span>Hands-On Training</span></div>
+            <div class="stat"><b>3+</b><span>Years Mentoring</span></div>
+          </div>
+        </div>
+
+        <div class="ac-hero-art ac-reveal d1" aria-hidden="true">
+          <svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="240" cy="240" r="210" fill="#EDF1F6"/>
+            <path d="M150 340L230 120L260 120L340 340H300L280 285H210L190 340H150Z" fill="#074682"/>
+            <path d="M222 260L245 195L268 260" stroke="#EDF1F6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M262 150C300 105 365 105 400 150C428 187 428 232 400 268" stroke="#F45A12" stroke-width="20" stroke-linecap="round" fill="none"/>
+            <path d="M212 330C250 375 315 375 350 330C378 293 378 248 350 212" stroke="#F45A12" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <circle cx="400" cy="150" r="9" fill="#F45A12"/>
+            <circle cx="212" cy="330" r="9" fill="#F45A12"/>
+          </svg>
+          <span class="ac-chip c1">💻 Manage</span>
+          <span class="ac-chip c2">🎯 Marketing</span>
+          <span class="ac-chip c3">🎨 Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANNOUNCEMENT / PROMOTION BANNER ================= -->
+  <section class="ac-promo">
+    <div class="wrap">
+      <div class="inner ac-reveal">
+        <div class="ac-promo-text">
+          <span class="ac-promo-tag">New</span>
+          <p>Data Analytics cohort now open — <span>learn Power BI, SQL and Excel with real dashboard projects.</span></p>
+        </div>
+        <a href="https://www.alicecop.com/data-analytics-course/" class="ac-btn ac-btn-primary ac-btn-sm">See The Course →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST BAR ================= -->
+  <section class="ac-trust-bar">
+    <div class="wrap ac-trust-grid ac-reveal">
+      <div class="ac-trust-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div><span class="num">100+</span><span class="lbl">Students Taught</span></div>
+      </div>
+      <div class="ac-trust-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <div><span class="num">120+</span><span class="lbl">Real Projects Built</span></div>
+      </div>
+      <div class="ac-trust-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <div><span class="num">Online</span><span class="lbl">&amp; In Kigali, Rwanda</span></div>
+      </div>
+      <div class="ac-trust-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <div><span class="num">Free</span><span class="lbl">First Conversation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ALICE COPY ================= -->
+  <section class="ac-section">
+    <div class="wrap">
+      <div class="ac-section-head ac-reveal">
+        <p class="eyebrow">Why Learn With Alice Copy</p>
+        <h2>Practical digital skills training that's actually built to get you hired or paid.</h2>
+        <p style="margin-top:14px;">Every course is hands-on, project-based and mentor-supported — designed for beginners in Rwanda and beyond who want real, usable skills, not just theory.</p>
+      </div>
+      <div class="ac-feat-grid">
+        <div class="ac-feat-card ac-reveal">
+          <div class="ac-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>No Experience Needed</h3>
+          <p>Start from zero with simple, guided lessons built for absolute beginners.</p>
+        </div>
+        <div class="ac-feat-card ac-reveal d1">
+          <div class="ac-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3>Real Projects &amp; Portfolio</h3>
+          <p>Build real websites, designs and dashboards you can actually show.</p>
+        </div>
+        <div class="ac-feat-card ac-reveal d2">
+          <div class="ac-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Verified Certificate</h3>
+          <p>Finish with proof of skill you can share on LinkedIn or with clients.</p>
+        </div>
+        <div class="ac-feat-card ac-reveal d3">
+          <div class="ac-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Online Or In Kigali</h3>
+          <p>Learn from anywhere, or join in-person classes right here in Rwanda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRENDING COURSES ================= -->
+  <section class="ac-section" style="background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="ac-section-head center ac-reveal" style="margin-left:auto; margin-right:auto;">
+        <p class="eyebrow" style="justify-content:center;">Trending Now</p>
+        <h2>Courses students are learning right now.</h2>
+        <p style="margin-top:14px;">The skills getting the most interest this month — web development, digital marketing, graphic design, data analytics and more.</p>
+      </div>
+      <div class="ac-course-grid">
+        <div class="ac-course-card ac-reveal">
+          <span class="ac-trend-badge">🔥 Trending</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg></div>
+          <h3>Data Analytics</h3>
+          <div class="ac-course-meta-row"><span>12 weeks</span><span>·</span><span>Certificate included</span></div>
+          <p>Excel, SQL,Python and Power BI dashboards for real business decisions.</p>
+          <a href="https://www.alicecop.com/data-analytics-course/" class="link">Learn more →</a>
+        </div>
+        <div class="ac-course-card ac-reveal d1">
+          <span class="ac-trend-badge">🔥 Trending</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18M3 12h18"/></svg></div>
+          <h3>Digital Marketing &amp; SEO</h3>
+          <div class="ac-course-meta-row"><span>8 weeks</span><span>·</span><span>Certificate included</span></div>
+          <p>Grow brands online through SEO, content and social media strategy.</p>
+          <a href="https://www.alicecop.com/digital-marketing-seo-course/" class="link">Learn more →</a>
+        </div>
+        <div class="ac-course-card ac-reveal d2">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3>Graphic Design</h3>
+          <div class="ac-course-meta-row"><span>8 weeks</span><span>·</span><span>Certificate included</span></div>
+          <p>Branding, social media design and visual storytelling for beginners.</p>
+          <a href="https://www.alicecop.com/graphic-design-course/" class="link">Learn more →</a>
+        </div>
+        <div class="ac-course-card ac-reveal d3">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+          <h3>Copywriting</h3>
+          <div class="ac-course-meta-row"><span>8 weeks</span><span>·</span><span>Certificate included</span></div>
+          <p>Persuasive writing for ads, websites and social content that sells.</p>
+          <a href="https://www.alicecop.com/copywriting-course/" class="link">Learn more →</a>
+        </div>
+        <div class="ac-course-card ac-reveal d4">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3>Microsoft Office</h3>
+          <div class="ac-course-meta-row"><span>8 weeks</span><span>·</span><span>Certificate included</span></div>
+          <p>Word, Excel and PowerPoint skills for everyday workplace productivity.</p>
+          <a href="https://www.alicecop.com/microsoft-office-course/" class="link">Learn more →</a>
+        </div>
+        <div class="ac-course-card ac-reveal d5">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Project Management</h3>
+          <div class="ac-course-meta-row"><span>8 weeks</span><span>·</span><span>Certificate included</span></div>
+          <p>Plan, execute and deliver real projects from kickoff to completion.</p>
+          <a href="https://www.alicecop.com/project-management-course/" class="link">Learn more →</a>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:36px;">
+        <a href="https://www.alicecop.com/course/" class="ac-btn ac-btn-ghost">View All Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHOOSE HOW YOU WANT TO LEARN ================= -->
+  <section class="ac-section">
+    <div class="wrap">
+      <div class="ac-section-head center ac-reveal" style="margin-left:auto; margin-right:auto;">
+        <p class="eyebrow" style="justify-content:center;">Get Started</p>
+        <h2>Choose how you want to learn.</h2>
+        <p style="margin-top:14px;">Every course is available in the format that fits how much support you want right now.</p>
+      </div>
+      <div class="ac-pricing-grid">
+        <div class="ac-price-card ac-reveal">
+          <h3>Free Starter Call</h3>
+          <p>See if a course is right for you before committing to anything.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 30-minute consultation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Personal course recommendation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> No commitment</li>
+          </ul>
+          <a href="https://wa.me/250790170625" class="ac-btn ac-btn-ghost ac-btn-full">Book A Call</a>
+        </div>
+        <div class="ac-price-card popular ac-reveal d1">
+          <span class="ac-price-badge">Most Popular</span>
+          <h3>Full Skills Course</h3>
+          <p>The complete learning experience, start to finish.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Step-by-step curriculum</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Real project portfolio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Direct mentor support</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Online or in person</li>
+          </ul>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScMG7St3ye7JU7viFJFU1mZdXQcbZDuZ9F9wBiByiVek5SCdQ/viewform" class="ac-btn ac-btn-primary ac-btn-full">Join Now</a>
+        </div>
+        <div class="ac-price-card ac-reveal d2">
+          <h3>Business Solutions</h3>
+          <p>For businesses and brands who need real results, not just training.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Website development</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Digital marketing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Branding &amp; design</li>
+          </ul>
+          <a href="https://www.alicecop.com/business/" class="ac-btn ac-btn-ghost ac-btn-full">Visit Business Page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IMPROVE YOUR SKILLS WITH REAL PROJECTS ================= -->
+  <section class="ac-section" style="background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="ac-section-head ac-reveal">
+        <p class="eyebrow">Learn By Doing</p>
+        <h2>Improve your skills by doing real projects, not just watching lessons.</h2>
+        <p style="margin-top:14px; max-width:600px;">Every course includes hands-on projects modeled on real client and business work — the same kind of dashboards, brand kits and campaigns you'll be asked to build once you're working or freelancing.</p>
+      </div>
+      <div class="ac-proj-grid">
+        <div class="ac-proj-card ac-reveal">
+          <div class="ac-proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg></div>
+          <h3>Sales Dashboard</h3>
+          <p>Track revenue and performance with a real Power BI dashboard.</p>
+        </div>
+        <div class="ac-proj-card ac-reveal d1">
+          <div class="ac-proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3>Brand Identity Kit</h3>
+          <p>Design a full logo, colour palette and packaging concept.</p>
+        </div>
+        <div class="ac-proj-card ac-reveal d2">
+          <div class="ac-proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18M3 12h18"/></svg></div>
+          <h3>Social Media Campaign</h3>
+          <p>Plan and design a full month of real posts and captions.</p>
+        </div>
+        <div class="ac-proj-card ac-reveal d3">
+          <div class="ac-proj-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Project Launch Plan</h3>
+          <p>Build a task board and timeline for a real product launch.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:36px;">
+        <a href="https://www.alicecop.com/projects/" class="ac-btn ac-btn-primary">View All Student Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="ac-process">
+    <div class="wrap ac-section">
+      <div class="ac-section-head center" style="margin-left:auto; margin-right:auto;">
+        <p class="eyebrow" style="justify-content:center;">How It Works</p>
+        <h2>One path. Three real milestones.</h2>
+      </div>
+      <div class="ac-process-grid">
+        <div class="ac-process-step ac-reveal">
+          <div class="num">01</div>
+          <h3>Talk</h3>
+          <p>Start with a free conversation — no pressure, no cost, just understanding what you need.</p>
+        </div>
+        <div class="ac-process-step ac-reveal d1">
+          <div class="num">02</div>
+          <h3>Learn &amp; Build</h3>
+          <p>Learn a skill and build real, portfolio-ready projects with mentor support.</p>
+        </div>
+        <div class="ac-process-step ac-reveal d2">
+          <div class="num">03</div>
+          <h3>Monetize</h3>
+          <p>Use what you've built to freelance, get hired, or grow your income online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="ac-section">
+    <div class="wrap">
+      <div class="ac-section-head center ac-reveal" style="margin-left:auto; margin-right:auto;">
+        <p class="eyebrow" style="justify-content:center;">Real Students, Real Progress</p>
+        <h2>What people say after training with Alice Copy</h2>
+      </div>
+      <div class="ac-testi-grid">
+        <div class="ac-testi-card ac-reveal">
+          <span class="qmark">"</span>
+          <p class="quote">I started with zero coding knowledge. Within weeks I built my first real website and the confidence to keep going.</p>
+          <div class="ac-testi-person"><div class="ac-avatar" style="background:#074682;">J</div><div><b>Jeanne U.</b><span>Web Development Student</span></div></div>
+        </div>
+        <div class="ac-testi-card ac-reveal d1">
+          <span class="qmark">"</span>
+          <p class="quote">The training is practical, not just theory. I now design flyers and social content for local businesses.</p>
+          <div class="ac-testi-person"><div class="ac-avatar" style="background:#F45A12;">E</div><div><b>Eric N.</b><span>Graphic Design Student</span></div></div>
+        </div>
+        <div class="ac-testi-card ac-reveal d2">
+          <span class="qmark">"</span>
+          <p class="quote">The step-by-step approach made digital marketing click. I now manage several client accounts on my own.</p>
+          <div class="ac-testi-person"><div class="ac-avatar" style="background:#1667AE;">D</div><div><b>Diane K.</b><span>Digital Marketing Student</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="ac-section" style="background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="ac-section-head center ac-reveal" style="margin-left:auto; margin-right:auto;">
+        <p class="eyebrow" style="justify-content:center;">Questions</p>
+        <h2>Good to know before you reach out</h2>
+      </div>
+      <div class="ac-faq-list">
+        <details class="ac-faq-item">
+          <summary><span>Does it cost anything just to talk to you?</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="ac-faq-a"><p>No. The first conversation is always free — message us on WhatsApp anytime with your question, no cost and no obligation.</p></div>
+        </details>
+        <details class="ac-faq-item">
+          <summary><span>Do I need experience to start a course?</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="ac-faq-a"><p>No. Every course is built for complete beginners and moves step by step, with no prior knowledge assumed.</p></div>
+        </details>
+        <details class="ac-faq-item">
+          <summary><span>Can I learn online from outside Rwanda?</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="ac-faq-a"><p>Yes — every online course is fully accessible from any country, with the same mentoring and certificate either way.</p></div>
+        </details>
+        <details class="ac-faq-item">
+          <summary><span>Do you work with businesses, not just individuals?</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="ac-faq-a"><p>Yes — website design, branding and digital marketing support to help businesses grow their income and online presence.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="ac-final-cta">
+    <div class="wrap">
+      <div class="inner ac-reveal">
+        <span class="ac-final-slogan">#MonetizeYourSkills</span>
+        <h2>Ready to turn what you know into income?</h2>
+        <p>Whatever stage you're at — learning a new skill, growing a business, or building a following — start with a conversation. It costs nothing, and it's the first real step.</p>
+        <div class="ctas">
+          <a href="https://www.alicecop.com/course/" class="ac-btn ac-btn-primary">Explore Courses</a>
+          <a href="https://wa.me/250790170625" class="ac-btn ac-btn-ghost on-dark">Talk To Us — Free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- ============================================================
+     ALICE COPY — INTRO / SPLASH LOADER (auto-runs on every load
+     and again before any internal navigation). No numeric percent.
+     ============================================================ -->
+<div id="acIntro" data-phrases="Loading Alice Copy|Preparing your skills journey|Setting up the classroom|Almost ready">
+  <div class="ac-intro__grid"></div>
+  <div class="ac-intro__inner">
+    <div class="ac-intro__mark">
+      <svg class="ac-intro__ring" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="27"></circle>
+      </svg>
+      <span class="ac-intro__letter">A</span>
+    </div>
+    <div class="ac-intro__word">Alice<span>Copy</span></div>
+    <div class="ac-intro__type"><span id="acIntroType"></span><span class="ac-intro__cursor">|</span></div>
+    <div class="ac-intro__bar"><span></span></div>
+  </div>
+</div>
+<button id="acInstallBtn" type="button" hidden><span class="ac-install-dot"></span>Install App</button>
+
+
+<script>
+(function(){
+  "use strict";
+  var intro = document.getElementById('acIntro');
+  if(!intro) return;
+  var typeEl = document.getElementById('acIntroType');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phrases = (intro.getAttribute('data-phrases') || 'Loading Alice Copy|Almost ready').split('|');
+  document.documentElement.classList.add('ac-intro-lock');
+
+  /* ---- typing animation (no percentage, just kinetic text) ---- */
+  var pIndex = 0, cIndex = 0, deleting = false, typingTimer = null;
+  function typeTick(){
+    if(reduceMotion){ typeEl.textContent = phrases[0]; return; }
+    var current = phrases[pIndex % phrases.length];
+    if(!deleting){
+      cIndex++;
+      typeEl.textContent = current.slice(0, cIndex);
+      if(cIndex >= current.length){ deleting = true; typingTimer = setTimeout(typeTick, 950); return; }
+    } else {
+      cIndex--;
+      typeEl.textContent = current.slice(0, cIndex);
+      if(cIndex <= 0){ deleting = false; pIndex++; }
+    }
+    typingTimer = setTimeout(typeTick, deleting ? 26 : 52);
+  }
+  typeTick();
+
+  /* ---- hide intro once the page is actually ready ---- */
+  function hideIntro(){
+    if(typingTimer) clearTimeout(typingTimer);
+    intro.classList.add('ac-intro--hide');
+    document.documentElement.classList.remove('ac-intro-lock');
+    setTimeout(function(){ intro.style.display = 'none'; }, 550);
+  }
+  var minWait = new Promise(function(res){ setTimeout(res, reduceMotion ? 350 : 1400); });
+  var pageReady = new Promise(function(res){
+    if(document.readyState === 'complete'){ res(); }
+    else { window.addEventListener('load', res, { once:true }); }
+  });
+  Promise.all([minWait, pageReady]).then(hideIntro);
+
+  /* ---- show the intro again before any internal navigation ---- */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href');
+    if(!href || href.charAt(0) === '#') return;
+    if(/^(mailto:|tel:|javascript:)/i.test(href)) return;
+    if(a.target === '_blank' || a.hasAttribute('download')) return;
+    var url;
+    try{ url = new URL(href, window.location.href); } catch(err){ return; }
+    if(url.origin !== window.location.origin) return;
+    e.preventDefault();
+    intro.style.display = 'flex';
+    intro.classList.remove('ac-intro--hide');
+    document.documentElement.classList.add('ac-intro-lock');
+    cIndex = 0; deleting = false; pIndex = 0;
+    typeTick();
+    setTimeout(function(){ window.location.href = url.href; }, 620);
+  });
+
+  /* ---- restore instantly if the page is served from bfcache ---- */
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted){
+      if(typingTimer) clearTimeout(typingTimer);
+      intro.style.display = 'none';
+      document.documentElement.classList.remove('ac-intro-lock');
+    }
+  });
+})();
+
+/* ============================================================
+   PWA — service worker registration + install prompt
+   ============================================================ */
+(function(){
+  "use strict";
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/sw.js').catch(function(){ /* no-op */ });
+    });
+  }
+  var deferredPrompt = null;
+  var installBtn = document.getElementById('acInstallBtn');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if(installBtn) installBtn.hidden = false;
+  });
+  if(installBtn){
+    installBtn.addEventListener('click', function(){
+      installBtn.hidden = true;
+      if(!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function(){ deferredPrompt = null; });
+    });
+  }
+  window.addEventListener('appinstalled', function(){
+    if(installBtn) installBtn.hidden = true;
+    deferredPrompt = null;
+  });
+})();
+</script>
+
+</body>
+</html>
